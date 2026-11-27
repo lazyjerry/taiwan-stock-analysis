@@ -50,6 +50,22 @@ ETF 成分股：
 幫我查 0050 的完整成分股
 ```
 
+## 以 Claude Code plugin 安裝
+
+這個 repo 本身就是一個 Claude Code plugin（`.claude-plugin/plugin.json`），三個 skill 放在 `skills/` 底下，呼叫時帶 `taiwan-stock-analysis:` 前綴。
+
+從列出這個 plugin 的 marketplace 安裝：
+
+```bash
+claude plugin install taiwan-stock-analysis@<marketplace 名稱>
+```
+
+clone 後也可以直接載入本機目錄測試：
+
+```bash
+claude --plugin-dir <repo 路徑>
+```
+
 ## 安裝 ai-global
 
 若你要把這個 repo 的 skills 納入全域 AI 工具設定，建議先安裝你這個 fork 版本的 ai-global：

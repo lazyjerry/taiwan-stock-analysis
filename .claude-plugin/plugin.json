@@ -1,0 +1,9 @@
+{
+  "name": "taiwan-stock-analysis",
+  "version": "1.0.0",
+  "description": "台股分析 skill：tw-stock-analysis（MOPS 財報三維分析）、tw-stock-valuation-bands（估值區間與評級）、tw-stock-etf-constituent-lookup（ETF 成分股查詢），結果寫入 Obsidian。",
+  "author": {
+    "name": "LazyJerry"
+  },
+  "repository": "https://github.com/lazyjerry/taiwan-stock-analysis"
+}
