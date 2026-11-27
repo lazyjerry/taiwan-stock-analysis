@@ -77,18 +77,18 @@ description: (Lazyjery 版本)當使用者要把台股財報分析接到股價�
 估值邏輯看 [references/methodology.md](references/methodology.md)。
 報告段落與整理方式看 [references/report_blueprint.md](references/report_blueprint.md)。
 
-常用指令：
+常用指令（`$SKILL_DIR` 代表本 skill 所在目錄，依實際安裝位置而定）：
 
 ```bash
 # 預設：md 寫入 Obsidian 當前開啟的檔案（vault 根目錄為當前目錄）
-python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
+python3 "$SKILL_DIR/scripts/build_valuation_report.py" \
   --analysis-json 雄獅_2731_analysis.json \
   --current-price 163.5
 ```
 
 ```bash
 # 附加到當前開啟檔（保留原內容）
-python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
+python3 "$SKILL_DIR/scripts/build_valuation_report.py" \
   --analysis-json 雄獅_2731_analysis.json \
   --current-price 163.5 \
   --write-mode append
@@ -96,7 +96,7 @@ python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
 
 ```bash
 # 指定 Obsidian 筆記路徑（相對 vault 根）
-python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
+python3 "$SKILL_DIR/scripts/build_valuation_report.py" \
   --analysis-json 台積電_2330_analysis.json \
   --current-price 950 \
   --price-history-json 2330_twse_price_history.json \
@@ -105,7 +105,7 @@ python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
 
 ```bash
 # 改輸出 JSON 檔案（非 Obsidian）
-python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
+python3 "$SKILL_DIR/scripts/build_valuation_report.py" \
   --analysis-json 雄獅_2731_analysis.json \
   --pessimistic-eps 15 \
   --base-eps 17.5 \
@@ -149,12 +149,12 @@ python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
 
    ```bash
    # JSON（供解析）
-   python3 skills/tw-stock-valuation-bands/scripts/estimate_per_methods.py \
+   python3 "$SKILL_DIR/scripts/estimate_per_methods.py" \
      --analysis-json 5904_analysis.json \
      --current-price 721
 
    # md（比較報告，給人看）
-   python3 skills/tw-stock-valuation-bands/scripts/estimate_per_methods.py \
+   python3 "$SKILL_DIR/scripts/estimate_per_methods.py" \
      --analysis-json 5904_analysis.json \
      --current-price 721 \
      --price-history-json 5904_twse_price_history.json \
@@ -190,7 +190,7 @@ python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
 至少做一個實跑驗證（用 `--note-path` 寫到臨時筆記，避免動到當前開啟檔）：
 
 ```bash
-python3 skills/tw-stock-valuation-bands/scripts/build_valuation_report.py \
+python3 "$SKILL_DIR/scripts/build_valuation_report.py" \
   --analysis-json 雄獅_2731_analysis.json \
   --current-price 163.5 \
   --note-path _tmp/雄獅_2731_valuation_test.md

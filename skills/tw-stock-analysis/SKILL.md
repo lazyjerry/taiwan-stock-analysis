@@ -18,10 +18,10 @@ description: (Lazyjery 版本)台灣上市上櫃公司三維財務分析報告�
 
 ## 步驟一：抓取財報數據
 
-使用既有入口腳本：
+使用既有入口腳本（`$SKILL_DIR` 代表本 skill 所在目錄，依實際安裝位置而定）：
 
 ```bash
-python3 skills/tw-stock-analysis/scripts/fetch_goodinfo.py 2317
+python3 "$SKILL_DIR/scripts/fetch_goodinfo.py" 2317
 ```
 
 這支腳本沿用舊檔名，但目前實際改走 MOPS 官方財報頁，不再依賴 Goodinfo 或 `CLIENT_KEY`。
@@ -104,7 +104,7 @@ MOPS 年報頁的實際資料表在回傳 HTML 的第 2 個 table。
 抓完 raw 數據後，**無論後續是否寫入 Obsidian，都固定產生一份 `*_analysis.json`**（供 `tw-stock-valuation-bands` 估值 skill 讀取，也是本 skill 的結構化資料產物）：
 
 ```bash
-python3 skills/tw-stock-analysis/scripts/build_analysis_json.py \
+python3 "$SKILL_DIR/scripts/build_analysis_json.py" \
   --raw-json 2317_goodinfo_raw_data.json
 ```
 
